@@ -32,7 +32,7 @@
   .topic-btn{
     flex:0 0 calc((100% - 3.2vw) / 3);
     border:none; border-radius:24px; padding:1.6vh 1.2vw;
-    background:var(--c); color:#fff; text-align:left;
+    background:var(--c); color:#fff; text-align:left; text-decoration:none; font:inherit; cursor:pointer;
     display:flex; align-items:center; gap:1.2vw;
     box-shadow:0 6px 0 rgba(0,0,0,.18); transition:transform .1s;
   }
@@ -488,23 +488,53 @@ const $ = id => document.getElementById(id);
 /* ---------- home ---------- */
 function buildHome(){
   $('grid').innerHTML = TOPICS.map((tp,i)=>`
-    <button class="topic-btn" style="--c:${tp.color}" onclick="openTopic(${i})">
+    <a class="topic-btn" style="--c:${tp.color}" href="#${slugOf(tp)}">
       <span class="ico">${tp.ico}</span>
       <span><div class="t">${tp.title}</div><div class="s">${tp.en} &bull; ${tp.date}</div></span>
-    </button>`).join('');
+    </a>`).join('');
 }
-function goHome(){
+/* ---------- lesson links ----------
+   Each lesson has its own web address, made from its English title,
+   for example  .../grado-uno-/#days-of-the-week
+   To choose a different address for a lesson, add  slug:"your-name"  to it in TOPICS. */
+function slugOf(tp){
+  return tp.slug || tp.en.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+}
+function showHome(){
   t = null;
   $('activity').style.display='none';
   $('home').style.display='flex';
+  document.title = HOME_TITLE;
   window.scrollTo(0,0);
 }
-function openTopic(i){
-  t = i; s = 0;
+function showTopic(i){
+  t = i; s = 0; shown = false;
   $('home').style.display='none';
   $('activity').style.display='flex';
+  document.title = TOPICS[i].title + ' | ' + HOME_TITLE;
+  window.scrollTo(0,0);
   render();
 }
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const i = h ? TOPICS.findIndex(tp => slugOf(tp) === h) : -1;
+  if (i >= 0) showTopic(i); else showHome();
+}
+function openTopic(i){
+  const want = '#' + slugOf(TOPICS[i]);
+  if (location.hash === want) showTopic(i);
+  else location.hash = want;          // the hashchange listener opens the lesson
+}
+function goHome(){
+  if (location.hash){
+    try { history.pushState(null, '', location.pathname + location.search); }
+    catch(e){ location.hash = ''; }
+  }
+  showHome();
+}
+const HOME_TITLE = document.title;
+window.addEventListener('hashchange', route);
 
 /* ---------- activity ---------- */
 function slidesFor(tp){
@@ -655,6 +685,7 @@ document.addEventListener('keydown', e=>{
 });
 
 buildHome();
+route();
 </script>
 </body>
 </html>
