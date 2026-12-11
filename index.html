@@ -61,6 +61,13 @@
   }
   .dir b{color:var(--ink)}
   .vis{font-size:clamp(56px,min(10vw,14vh),160px); line-height:1.1; min-height:1em}
+  .eimg{height:1em; width:1em; aspect-ratio:1/1; object-fit:contain; align-self:center; flex:0 0 auto; vertical-align:middle; border-radius:.14em}
+  .vis .eimg.scene{height:2.6em; width:2.6em; border-radius:.1em; box-shadow:0 3px 10px rgba(0,0,0,.12)}
+  .vis .eimg.obj{height:1.5em; width:1.5em}
+  .word .e .eimg{height:1.5em; width:1.5em; border-radius:.12em}
+  .topic-btn .ico .eimg{height:1.1em; width:1.1em; border-radius:.12em; display:block}
+  .bar .bar-ico .eimg{height:1.3em; width:1.3em; border-radius:.15em}
+  .town .eimg{display:block; height:1em; width:1em; border-radius:.1em}
   .vis .lbl{display:block; font-size:clamp(18px,1.8vw,28px); font-weight:700; color:var(--soft)}
   .vis-row{display:flex; gap:3vw; justify-content:center; align-items:flex-end; flex-wrap:wrap}
   .vis-row > div{display:flex; flex-direction:column; align-items:center}
@@ -237,6 +244,7 @@ const row = (...items) => '<div class="vis-row">' + items.map(i =>
   Array.isArray(i) ? `<div><span>${i[0]}</span><span class="lbl">${i[1]}</span></div>` : `<div><span>${i}</span></div>`
 ).join('') + '</div>';
 const rep = (e, n) => e.repeat(n);
+const img = (name, cls) => `<img class="eimg ${cls||''}" src="images/${name}.png" alt="">`;
 const scene = pos => `<div class="side-tags"><span>◀ left side of the screen</span><span>right side of the screen ▶</span></div>
   <div class="scene"><div class="ground"></div><div class="box"></div><div class="ball ${pos}"></div></div>`;
 const sized = (e, px) => `<span style="font-size:${px}">${e}</span>`;
@@ -284,7 +292,7 @@ function week(hoy){
 }
 /* picture map: 1 tienda, 2 escuela, 3 parque, 4 biblioteca */
 function townMap(){
-  const spots = [['🏪','1'],['🏫','2'],['🌳','3'],['📚','4']];
+  const spots = [[img('tienda-icono'),'1'],[img('escuela'),'2'],[img('parque'),'3'],[img('biblioteca'),'4']];
   return `<span class="town">${spots.map(x => `<span class="spot"><span class="num">${x[1]}</span>${x[0]}</span>`).join('')}</span>`;
 }
 
@@ -414,9 +422,9 @@ const TOPICS = [
   ]
 },
 {
-  title:"¿Adónde vas?", en:"Going Places", date:"Jan 5", ico:"🚶", color:"#d63384",
+  title:"¿Adónde vas?", en:"Going Places", date:"Jan 5", ico:img("caminando"), color:"#d63384",
   goal:"I can say where I am going.<br>I can match a place to an activity.",
-  words:[["🏥","el hospital","hospital"],["🍽️","el restaurante","restaurant"],["🌳","al parque","to the park"],["🏫","a la escuela","to school"],["📚","a la biblioteca","to the library"]],
+  words:[[img("hospital"),"el hospital","hospital"],[img("restaurante"),"el restaurante","restaurant"],[img("parque"),"al parque","to the park"],[img("escuela"),"a la escuela","to school"],[img("biblioteca"),"a la biblioteca","to the library"]],
   video:{title:"¿Adónde vas?", note:"Play once, then again while students point along."},
   sounds:[
     {title:"Mi voz", syl:[], words:[["parque","PAR-que"],["escuela","es-CUE-la"],["voy","VOY"]], model:"Voy al parque.", tip:"Clap two beats in parque. The u in que is quiet.",
@@ -424,11 +432,11 @@ const TOPICS = [
   ],
   turns:[
     {dir:"Remember the map? Type the number in the chat.", vis:townMap(), q:"¿Dónde está el parque?", ans:"3. Está aquí.", en:"Number 3. It is here."},
-    {dir:"Where is he going? A or B?", vis:"🚶 ➜ 🌳", q:"¿Adónde vas?", choices:["Voy al parque.","Voy a la escuela."], c:0, ans:"Voy al parque.", en:"I am going to the park."},
-    {dir:"Say it with <b>Voy…</b>", vis:"🚶 ➜ 🏫", q:"¿Adónde vas?", ans:"Voy a la escuela.", en:"I am going to school."},
-    {dir:"Match the place to the activity. A or B?", vis:"⚽", q:"¿Adónde vas?", choices:["Voy al restaurante.","Voy al parque."], c:1, ans:"Voy al parque.", en:"I am going to the park."},
+    {dir:"Where is he going? A or B?", vis:img("a-parque","scene"), q:"¿Adónde vas?", choices:["Voy al parque.","Voy a la escuela."], c:0, ans:"Voy al parque.", en:"I am going to the park."},
+    {dir:"Say it with <b>Voy…</b>", vis:img("a-escuela","scene"), q:"¿Adónde vas?", ans:"Voy a la escuela.", en:"I am going to school."},
+    {dir:"Match the place to the activity. A or B?", vis:img("pelota","scene"), q:"¿Adónde vas?", choices:["Voy al restaurante.","Voy al parque."], c:1, ans:"Voy al parque.", en:"I am going to the park."},
     {tell:true, pic:"adonde", title:"¿Adónde vas?", lines:[["1. Voy a la escuela.","I am going to school."],["2. Voy al parque.","I am going to the park."],["3. Voy a la biblioteca.","I am going to the library."],["4. Voy al restaurante.","I am going to the restaurant."]]},
-    {pic:"adonde", dir:"Where do you go to eat a meal? A or B?", vis:"🍝", q:"¿Adónde vas?", choices:["el hospital","el restaurante"], c:1, ans:"Voy al restaurante.", en:"I am going to the restaurant."},
+    {pic:"adonde", dir:"Where do you go to eat a meal? A or B?", vis:img("espagueti","scene"), q:"¿Adónde vas?", choices:["el hospital","el restaurante"], c:1, ans:"Voy al restaurante.", en:"I am going to the restaurant."},
     {pic:"adonde", dir:"Which one says you are going to school? A or B?", q:"¿Adónde vas?", choices:["Voy a la escuela.","Voy al parque."], c:0, ans:"Voy a la escuela.", en:"I am going to school."}
   ]
 },
@@ -447,7 +455,7 @@ const TOPICS = [
      talk:[["Llevo un abrigo.","I am wearing a coat."],["Llevo un sombrero.","I am wearing a hat."]]}
   ],
   turns:[
-    {dir:"Remember last week? Where are you going?", vis:"🚶 ➜ 🌳", q:"¿Adónde vas?", ans:"Voy al parque.", en:"I am going to the park."},
+    {dir:"Remember last week? Where are you going?", vis:img("a-parque","scene"), q:"¿Adónde vas?", ans:"Voy al parque.", en:"I am going to the park."},
     {dir:"What is it? A or B?", vis:"👖", q:"¿Qué es?", choices:["los pantalones","el vestido"], c:0, ans:"Los pantalones.", en:"Pants."},
     {dir:"Say it with <b>Llevo…</b>", vis:"👟", q:"Llevo…", ans:"Llevo zapatos.", en:"I am wearing shoes."},
     {tell:true, pic:"ropa", title:"Mi ropa", lines:[["1. Una camiseta.","A T-shirt."],["2. Unos pantalones.","A pair of pants."],["3. Un vestido.","A dress."],["4. ¡Llevo zapatos!","I am wearing shoes!"]]},
@@ -471,7 +479,7 @@ const TOPICS = [
     {dir:"Say hello and your name!", vis:"👋", q:"Hola. Me llamo…", ans:"Hola. Me llamo ___.", en:"Hello. My name is ___."},
     {dir:"A or B?", vis:"😀", q:"¿Cómo estás?", choices:["Estoy feliz.","Llevo zapatos."], c:0, ans:"Estoy feliz.", en:"I am happy."},
     {dir:"Read the price tag.", vis:"⚽ "+tag(3), q:"¿Cuánto cuesta?", ans:"Cuesta tres pesos.", en:"It costs three pesos."},
-    {dir:"Say it with <b>Voy…</b>", vis:"🚶 ➜ 🌳", q:"¿Adónde vas?", ans:"Voy al parque.", en:"I am going to the park."},
+    {dir:"Say it with <b>Voy…</b>", vis:img("a-parque","scene"), q:"¿Adónde vas?", ans:"Voy al parque.", en:"I am going to the park."},
     {tell:true, pic:"ana", title:"Ana", lines:[["1. Hola. Me llamo Ana.","Hello. My name is Ana."],["2. Estoy feliz.","I am happy."],["3. Llevo un sombrero.","I am wearing a hat."],["4. Voy al parque.","I am going to the park."]]},
     {pic:"ana", dir:"How does Ana feel? A or B?", q:"¿Cómo está Ana?", choices:["feliz","triste"], c:0, ans:"Feliz.", en:"Happy."},
     {pic:"ana", dir:"Where is Ana going? A or B?", q:"¿Adónde va Ana?", choices:["al parque","a la tienda"], c:0, ans:"Al parque.", en:"To the park."}
@@ -552,7 +560,7 @@ function slidesFor(tp){
 function render(){
   const tp = TOPICS[t], slides = slidesFor(tp), sl = slides[s];
   document.documentElement.style.setProperty('--c', tp.color);
-  $('barIco').textContent = tp.ico;
+  $('barIco').innerHTML = tp.ico;
   $('barTitle').textContent = tp.title + '  •  ' + tp.en;
   const done = (sl.type==='turn'||sl.type==='story') ? sl.k+1 : sl.type==='end' ? tp.turns.length : 0;
   $('dots').innerHTML = tp.turns.map((_,k)=>`<span class="dot ${k < done ? 'on':''}"></span>`).join('');
