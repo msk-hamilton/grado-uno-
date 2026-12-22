@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="bank" id="bank" aria-label="Body part cards"></div>
 
   <section class="type" id="type" hidden aria-labelledby="type-title">
-    <h2 id="type-title">¡Ahora escribe!<span>Now you write. Which body part does the puppet wash? Write it in Spanish.</span></h2>
+    <h2 id="type-title">¡Ahora escribe!<span>Now you write. Look at the puppet. What does it wash? Write it in Spanish.</span></h2>
     <div class="type-pic" id="type-pic" aria-hidden="true"></div>
     <form class="type-line" id="type-form" autocomplete="off">
       <label for="type-in">Me lavo</label>
@@ -253,13 +253,13 @@ function done(){
 }
 /* ---- writing practice ---- */
 let tq=[],ti=0;
-function startType(){tq=shuffle(KEYS);ti=0;showType()}
+function startType(){tq=["cara"];ti=0;showType()}
 function showType(){
   const k=tq[ti],p=PARTS[k];
   $("type-pic").innerHTML=pic(p.pk);$("type-pic").dataset.k=k;
-  $("type-en").textContent=`I wash my ______.  (${ti+1} of ${tq.length})`;
+  $("type-en").textContent="I wash my ______.";
   const inp=$("type-in");inp.value="";inp.className="";inp.disabled=false;inp.focus({preventScroll:true});
-  $("type-msg").innerHTML=`la cara, las manos o los pies?<span>Face, hands or feet? Write the words with la, las or los.</span>`;
+  $("type-msg").innerHTML=`Escribe en español.<span>Write it in Spanish. Use la before the word.</span>`;
 }
 $("type-form").addEventListener("submit",e=>{
   e.preventDefault();
@@ -271,7 +271,7 @@ $("type-form").addEventListener("submit",e=>{
     say(`Me lavo ${p.es}.`,()=>setTimeout(()=>{ti++;if(ti>=tq.length){confetti();$("type-msg").innerHTML=`¡Muy bien, todo terminado!<span>All finished. Great work!</span>`;$("win").hidden=false}else showType()},700));
   }else{
     inp.classList.remove("no");void inp.offsetWidth;inp.classList.add("no");
-    $("type-msg").innerHTML=`Casi. Inténtalo otra vez.<span>Almost. Try again. Hands = las manos, face = la cara, feet = los pies.</span>`;
+    $("type-msg").innerHTML=`Casi. Inténtalo otra vez.<span>Almost. Try again. Face = la cara.</span>`;
   }
 });
 $("type-help").addEventListener("click",()=>{const p=PARTS[tq[ti]];$("type-in").value=p.es;$("type-msg").innerHTML=`Ayuda: ${p.es}<span>Help: type this, then press Revisar.</span>`});
