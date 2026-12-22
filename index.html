@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade 1 Spanish Practice: Quarter 2</title>
+<title>Grade 1 Spanish Practice</title>
 <style>
   :root{
     --ink:#1f2340; --soft:#5a5f80; --bg:#fff8ec; --card:#ffffff;
@@ -41,6 +41,12 @@
   .topic-btn .ico{font-size:clamp(40px,5vw,76px); line-height:1; background:rgba(255,255,255,.25); border-radius:18px; padding:.15em .2em}
   .topic-btn .t{font-size:clamp(20px,2.1vw,34px); font-weight:800; line-height:1.15}
   .topic-btn .s{font-size:clamp(14px,1.25vw,20px); opacity:.95; margin-top:.25em}
+  .qtabs{display:flex; gap:1.2vw; justify-content:center; margin-top:1.4vh}
+  .qtab{border:3px solid var(--ink); background:#fff; color:var(--ink); border-radius:999px; padding:.25em 1.3em; font-size:clamp(16px,1.7vw,26px); font-weight:800}
+  .qtab.on{background:var(--ink); color:#fff}
+  .grid.few{align-content:flex-start}
+  .bank.four{max-width:min(1000px,80vw)}
+  .soon{width:100%; text-align:center; margin-top:2vh; font-size:clamp(15px,1.4vw,22px); color:var(--soft); font-weight:600}
   .home-foot{margin-top:2vh; font-size:15px; color:var(--soft); display:flex; gap:20px; align-items:center; flex-wrap:wrap; justify-content:center}
   .small-btn{border:2px solid #ccd; background:#fff; border-radius:12px; padding:6px 14px; font-size:15px; color:var(--ink)}
 
@@ -218,7 +224,8 @@
 <section id="home">
   <div class="home-head">
     <h1>¡Hola, <span>primer grado</span>! Práctica de español</h1>
-    <p>Grade 1 &bull; Quarter 2 &bull; Tuesdays</p>
+    <p>Grade 1 &bull; Tuesdays</p>
+    <div class="qtabs" id="qtabs"></div>
   </div>
   <div class="grid" id="grid"></div>
   <div class="home-foot">
@@ -252,7 +259,7 @@ const sized = (e, px) => `<span style="font-size:${px}">${e}</span>`;
 /* ---------- story pictures ----------
    Paste an image (data: URI or file name) for each story. Empty = placeholder box. */
 const PICS = {
-  feliz:"", cansado:"", tienda:"", gusta:"", quieres:"", dias:"", lugares:"", adonde:"", ropa:"", llevo:"", ana:""
+  feliz:"", cansado:"", tienda:"", gusta:"", quieres:"", dias:"", lugares:"", adonde:"", ropa:"", llevo:"", ana:"", playa:"", bolsa:"", muchos:""
 };
 const PIC_NAMES = {
   feliz:"Textbook p. 24: four feeling panels (feliz, triste, enojada)",
@@ -265,7 +272,10 @@ const PIC_NAMES = {
   adonde:"Textbook p. 36: going to school, park, library, restaurant",
   ropa:"Textbook p. 38: T-shirt, pants, dress, shoes",
   llevo:"Textbook p. 40: shirt, pants, coat, hat",
-  ana:"Textbook p. 42: Ana says hello, feels happy, wears a hat, goes to the park"
+  ana:"Textbook p. 42: Ana says hello, feels happy, wears a hat, goes to the park",
+  playa:"Textbook p. 44: the beach, the sea, the sand, a shell",
+  bolsa:"Textbook p. 46: towel, bucket, hat, three shells",
+  muchos:"Textbook p. 48: many shells, few shells, many buckets, few buckets"
 };
 /* If PICS is empty for a story, the page looks for images/<name>.png next to it.
    No file there = the placeholder box shows instead. */
@@ -484,7 +494,74 @@ const TOPICS = [
     {pic:"ana", dir:"How does Ana feel? A or B?", q:"¿Cómo está Ana?", choices:["feliz","triste"], c:0, ans:"Feliz.", en:"Happy."},
     {pic:"ana", dir:"Where is Ana going? A or B?", q:"¿Adónde va Ana?", choices:["al parque","a la tienda"], c:0, ans:"Al parque.", en:"To the park."}
   ]
-}
+},
+
+/* ===================== QUARTER 3 (Weeks 19 to 27) ===================== */
+{
+  q:3, title:"En la playa", en:"The Beach", date:"Jan 26", ico:"🏖️", color:"#0ea5e9",
+  goal:"I can name things at the beach.<br>I can say something I see.",
+  vocab:[
+    {head:"En la playa", sub:"The beach", words:[["🏖️","la playa","beach"],[img("mar"),"el mar","sea"],[img("arena"),"la arena","sand"],["🐚","la concha","shell"]]},
+    {head:"Palabras para hablar", sub:"Words to use", words:[["👀","Veo el mar.","I see the sea."],["🐚","Veo una concha.","I see a shell."]]}
+  ],
+  sounds:[
+    {title:"Mi voz", syl:[], words:[["playa","PLA-ya"],["mar","MAR"],["concha","CON-cha"]], model:"Veo el mar.", tip:"Clap two beats in playa. Listen to the y in the teacher's model.",
+     talk:[["Veo el mar.","I see the sea."],["Veo una concha.","I see a shell."]]}
+  ],
+  turns:[
+    {dir:"What is it? A or B?", vis:"🏖️", q:"¿Qué es?", choices:["la playa","el mar"], c:0, ans:"La playa.", en:"The beach."},
+    {dir:"Say it with <b>Veo…</b>", vis:img("mar","scene"), q:"Veo…", ans:"Veo el mar.", en:"I see the sea."},
+    {dir:"What is it? A or B?", vis:img("arena","scene"), q:"¿Qué es?", choices:["la arena","la concha"], c:0, ans:"La arena.", en:"The sand."},
+    {tell:true, pic:"playa", title:"En la playa", lines:[["1. La playa.","The beach."],["2. Veo el mar.","I see the sea."],["3. Veo la arena.","I see the sand."],["4. Veo una concha.","I see a shell."]]},
+    {pic:"playa", dir:"Which picture is the shell? A, B, or C?", q:"¿Una concha?", choices:["2","3","4"], c:2, ans:"4. Veo una concha.", en:"Picture 4: I see a shell."},
+    {pic:"playa", dir:"Which word means <b>sea</b>? A or B?", q:"sea = ?", choices:["mar","arena"], c:0, ans:"mar", en:"sea"},
+    {dir:"Take a pretend beach walk. Point and say it with <b>Veo…</b>", vis:"🏖️ 🌊 🐚", q:"Veo…", ans:"Veo el mar. / Veo una concha.", en:"Any choice is great! Point to what you see."}
+  ]
+},
+{
+  q:3, title:"Mi bolsa de playa", en:"Packing for the Beach", date:"Feb 2", ico:"🎒", color:"#f97316",
+  goal:"I can name beach items.<br>I can count or ask for an item.",
+  vocab:[
+    {head:"Mi bolsa de playa", sub:"My beach bag", words:[[img("toalla"),"la toalla","towel"],["🪣","el cubo","bucket"],["👒","el sombrero","hat"],["🌊","la ola","wave"]]},
+    {head:"Palabras para hablar", sub:"Words to use", words:[["🙋","Quiero una toalla.","I would like a towel."],["🐚🐚🐚","Hay tres conchas.","There are three shells."]]}
+  ],
+  sounds:[
+    {title:"Mi voz", syl:[], words:[["toalla","to-A-lla"],["cubo","CU-bo"],["sombrero","som-BRE-ro"]], model:"Quiero una toalla.", tip:"Clap three beats in toalla. Let the o and a keep separate beats.",
+     talk:[["Quiero una toalla.","I would like a towel."],["Hay tres conchas.","There are three shells."]]}
+  ],
+  turns:[
+    {dir:"Remember last week? Name it.", vis:"🐚", q:"¿Qué es?", ans:"La concha.", en:"The shell."},
+    {dir:"What is it? A or B?", vis:img("toalla","scene"), q:"¿Qué es?", choices:["la toalla","el cubo"], c:0, ans:"La toalla.", en:"The towel."},
+    {dir:"Say it with <b>Quiero…</b>", vis:"🪣", q:"Quiero…", ans:"Quiero un cubo.", en:"I would like a bucket."},
+    {dir:"Count the shells!", vis:"🐚🐚🐚", q:'Hay <span class="blank"></span> conchas.', ans:"Hay tres conchas.", en:"There are three shells."},
+    {tell:true, pic:"bolsa", title:"Mi bolsa de playa", lines:[["1. Quiero una toalla.","I would like a towel."],["2. Quiero un cubo.","I would like a bucket."],["3. Llevo un sombrero.","I am wearing a hat."],["4. Hay tres conchas.","There are three shells."]]},
+    {pic:"bolsa", dir:"Which item helps you dry off? A, B, or C?", q:"¿Qué es?", choices:["1","2","3"], c:0, ans:"1. Quiero una toalla.", en:"Picture 1: a towel."},
+    {pic:"bolsa", dir:"How many shells? A or B?", q:"Hay… conchas.", choices:["tres","cinco"], c:0, ans:"tres", en:"three"},
+    {dir:"Your turn! Ask for one with <b>Quiero…</b>", vis:"🪣 👒 🐚", q:"Quiero…, por favor.", ans:"Quiero un sombrero, por favor.", en:"Any choice is great! Say please with por favor."}
+  ]
+},
+{
+  q:3, title:"Muchos y pocos", en:"Many and Few", date:"Feb 9", ico:"🐚", color:"#6366f1",
+  goal:"I can compare two groups.<br>I can say many or few.",
+  vocab:[
+    {head:"Muchos y pocos", sub:"Many and few", cls:"four", words:[[sized(rep("🐚",4),".42em"),"muchas conchas","many shells"],[sized(rep("🐚",2),".42em"),"pocas conchas","few shells"],[sized(rep("🪣",4),".42em"),"muchos cubos","many buckets"],[sized(rep("🪣",2),".42em"),"pocos cubos","few buckets"]]},
+    {head:"Palabras para hablar", sub:"Words to use", words:[["🐚🐚🐚🐚🐚","Hay muchas conchas.","There are many shells."],["🪣🪣","Hay pocos cubos.","There are few buckets."]]}
+  ],
+  sounds:[
+    {title:"Mi voz", syl:[], words:[["muchos","MU-chos"],["pocos","PO-cos"],["conchas","CON-chas"]], model:"Hay muchas conchas.", tip:"Clap two beats in muchos. Listen for the clear ch sound.",
+     talk:[["Hay muchas conchas.","There are many shells."],["Hay pocos cubos.","There are few buckets."]]}
+  ],
+  turns:[
+    {dir:"Remember? Count the shells.", vis:"🐚🐚🐚", q:'Hay <span class="blank"></span> conchas.', ans:"Hay tres conchas.", en:"There are three shells."},
+    {dir:"Many or few? A or B?", vis:rep("🐚",6), q:"¿Muchas o pocas?", choices:["muchas conchas","pocas conchas"], c:0, ans:"Muchas conchas.", en:"Many shells."},
+    {dir:"Many or few? A or B?", vis:"🪣", q:"¿Muchos o pocos?", choices:["muchos cubos","pocos cubos"], c:1, ans:"Pocos cubos.", en:"Few buckets."},
+    {dir:"Look at both groups. Which group has <b>muchas</b> conchas? A or B?", vis:row([rep("🐚",5),"Group 1"],["🐚","Group 2"]), q:"¿Muchas conchas?", choices:["Group 1","Group 2"], c:0, ans:"Group 1: muchas conchas.", en:"Group 1 has many shells."},
+    {tell:true, pic:"muchos", title:"Muchos y pocos", lines:[["1. Muchas conchas.","Many shells."],["2. Pocas conchas.","Few shells."],["3. Muchos cubos.","Many buckets."],["4. Pocos cubos.","Few buckets."]]},
+    {pic:"muchos", dir:"Which picture shows few shells? A, B, or C?", q:"¿Pocas conchas?", choices:["1","2","3"], c:1, ans:"2. Pocas conchas.", en:"Picture 2: few shells."},
+    {pic:"muchos", dir:"Which picture shows many buckets? A, B, or C?", q:"¿Muchos cubos?", choices:["2","3","4"], c:1, ans:"3. Muchos cubos.", en:"Picture 3: many buckets."},
+    {dir:"Your turn! Make two groups of shells. Which has many? Which has few?", vis:rep("🐚",5)+" &nbsp;|&nbsp; "+rep("🐚",2), q:"Hay…", ans:"Hay muchas conchas. / Hay pocas conchas.", en:"Example: Hay muchas conchas."}
+  ]
+},
 ];
 
 /* ---------- state ---------- */
@@ -494,12 +571,19 @@ let shown = false;
 const $ = id => document.getElementById(id);
 
 /* ---------- home ---------- */
+const qOf = tp => tp.q || 2;
+let curQ = (new Date() >= new Date(2027,0,25)) ? 3 : 2;   // opens on Quarter 3 from Jan 25
+const QCOUNT = {2:9, 3:9};                                   // lessons planned per quarter
+function setQ(n){ curQ = n; buildHome(); }
 function buildHome(){
-  $('grid').innerHTML = TOPICS.map((tp,i)=>`
+  $('qtabs').innerHTML = [2,3].map(n=>`<button class="qtab ${n===curQ?'on':''}" onclick="setQ(${n})">Quarter ${n}</button>`).join('');
+  const have = TOPICS.filter(tp=>qOf(tp)===curQ).length;
+  $('grid').classList.toggle('few', have <= 6);
+  $('grid').innerHTML = TOPICS.filter(tp=>qOf(tp)===curQ).map((tp,i)=>`
     <a class="topic-btn" style="--c:${tp.color}" href="#${slugOf(tp)}">
       <span class="ico">${tp.ico}</span>
       <span><div class="t">${tp.title}</div><div class="s">${tp.en} &bull; ${tp.date}</div></span>
-    </a>`).join('');
+    </a>`).join('') + (have < QCOUNT[curQ] ? `<div class="soon">Más lecciones pronto &bull; More lessons coming soon</div>` : '');
 }
 /* ---------- lesson links ----------
    Each lesson has its own web address, made from its English title,
@@ -527,7 +611,7 @@ function showTopic(i){
 function route(){
   const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
   const i = h ? TOPICS.findIndex(tp => slugOf(tp) === h) : -1;
-  if (i >= 0) showTopic(i); else showHome();
+  if (i >= 0){ if (qOf(TOPICS[i]) !== curQ){ curQ = qOf(TOPICS[i]); buildHome(); } showTopic(i); } else showHome();
 }
 function openTopic(i){
   const want = '#' + slugOf(TOPICS[i]);
