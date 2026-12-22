@@ -46,6 +46,7 @@
   .qtab.on{background:var(--ink); color:#fff}
   .grid.few{align-content:flex-start}
   .bank.four{max-width:min(1000px,80vw)}
+  .gamebtn{display:inline-block; margin-top:2vh; padding:1.2vh 2.4vw; border-radius:999px; background:var(--c,#6366f1); color:#fff; font-weight:800; font-size:clamp(18px,2vw,30px); text-decoration:none; box-shadow:0 6px 0 rgba(0,0,0,.18)}
   .soon{width:100%; text-align:center; margin-top:2vh; font-size:clamp(15px,1.4vw,22px); color:var(--soft); font-weight:600}
   .home-foot{margin-top:2vh; font-size:15px; color:var(--soft); display:flex; gap:20px; align-items:center; flex-wrap:wrap; justify-content:center}
   .small-btn{border:2px solid #ccd; background:#fff; border-radius:12px; padding:6px 14px; font-size:15px; color:var(--ink)}
@@ -259,7 +260,7 @@ const sized = (e, px) => `<span style="font-size:${px}">${e}</span>`;
 /* ---------- story pictures ----------
    Paste an image (data: URI or file name) for each story. Empty = placeholder box. */
 const PICS = {
-  feliz:"", cansado:"", tienda:"", gusta:"", quieres:"", dias:"", lugares:"", adonde:"", ropa:"", llevo:"", ana:"", playa:"", bolsa:"", muchos:""
+  feliz:"", cansado:"", tienda:"", gusta:"", quieres:"", dias:"", lugares:"", adonde:"", ropa:"", llevo:"", ana:"", playa:"", bolsa:"", muchos:"", bano:"", lavo:"", carapies:"", quees:"", ayuda:"", almuerzo:""
 };
 const PIC_NAMES = {
   feliz:"Textbook p. 24: four feeling panels (feliz, triste, enojada)",
@@ -275,7 +276,13 @@ const PIC_NAMES = {
   ana:"Textbook p. 42: Ana says hello, feels happy, wears a hat, goes to the park",
   playa:"Textbook p. 44: the beach, the sea, the sand, a shell",
   bolsa:"Textbook p. 46: towel, bucket, hat, three shells",
-  muchos:"Textbook p. 48: many shells, few shells, many buckets, few buckets"
+  muchos:"Textbook p. 48: many shells, few shells, many buckets, few buckets",
+  bano:"Textbook p. 50: asking to go to the bathroom, sink, soap, towel",
+  lavo:"Textbook p. 52: water, soap, washing hands, a towel",
+  carapies:"Textbook p. 54: first hands, wash face, then feet, wash feet",
+  quees:"Textbook p. 56: a mystery object, a book, where is it, it is here",
+  ayuda:"Textbook p. 58: I do not understand, again please, help please, thank you",
+  almuerzo:"Textbook p. 60: bread, rice, cheese, an apple"
 };
 /* If PICS is empty for a story, the page looks for images/<name>.png next to it.
    No file there = the placeholder box shows instead. */
@@ -541,7 +548,7 @@ const TOPICS = [
   ]
 },
 {
-  q:3, title:"Muchos y pocos", en:"Many and Few", date:"Feb 9", ico:"🐚", color:"#6366f1",
+  q:3, game:"games/muchos-y-pocos-juego.html", title:"Muchos y pocos", en:"Many and Few", date:"Feb 9", ico:"🐚", color:"#6366f1",
   goal:"I can compare two groups.<br>I can say many or few.",
   vocab:[
     {head:"Muchos y pocos", sub:"Many and few", cls:"four", words:[[sized(rep("🐚",4),".42em"),"muchas conchas","many shells"],[sized(rep("🐚",2),".42em"),"pocas conchas","few shells"],[sized(rep("🪣",4),".42em"),"muchos cubos","many buckets"],[sized(rep("🪣",2),".42em"),"pocos cubos","few buckets"]]},
@@ -560,6 +567,133 @@ const TOPICS = [
     {pic:"muchos", dir:"Which picture shows few shells? A, B, or C?", q:"¿Pocas conchas?", choices:["1","2","3"], c:1, ans:"2. Pocas conchas.", en:"Picture 2: few shells."},
     {pic:"muchos", dir:"Which picture shows many buckets? A, B, or C?", q:"¿Muchos cubos?", choices:["2","3","4"], c:1, ans:"3. Muchos cubos.", en:"Picture 3: many buckets."},
     {dir:"Your turn! Make two groups of shells. Which has many? Which has few?", vis:rep("🐚",5)+" &nbsp;|&nbsp; "+rep("🐚",2), q:"Hay…", ans:"Hay muchas conchas. / Hay pocas conchas.", en:"Example: Hay muchas conchas."}
+  ]
+},
+{
+  q:3, title:"En el baño", en:"The Bathroom", date:"Feb 16", ico:"🧼", color:"#06b6d4",
+  goal:"I can name bathroom things.<br>I can ask to go to the bathroom.",
+  vocab:[
+    {head:"En el baño", sub:"The bathroom", words:[["🚻","el baño","bathroom"],[img("lavabo"),"el lavabo","sink"],["🧼","el jabón","soap"],[img("toalla"),"la toalla","towel"]]},
+    {head:"Palabras para hablar", sub:"Words to use", words:[["🙋","¿Puedo ir al baño?","May I go to the bathroom?"],["🧼","¿Dónde está el jabón?","Where is the soap?"]]}
+  ],
+  sounds:[
+    {title:"Mi voz", syl:[], words:[["baño","BA-ño"],["jabón","ja-BÓN"],["lavabo","la-VA-bo"]], model:"¿Puedo ir al baño?", tip:"Clap two beats in baño. Listen carefully to ñ.",
+     talk:[["¿Puedo ir al baño?","May I go to the bathroom?"],["¿Dónde está el jabón?","Where is the soap?"]]}
+  ],
+  turns:[
+    {dir:"Remember the beach? Name it.", vis:img("toalla","scene"), q:"¿Qué es?", ans:"La toalla.", en:"The towel."},
+    {dir:"What is it? A or B?", vis:img("lavabo","scene"), q:"¿Qué es?", choices:["el lavabo","el jabón"], c:0, ans:"El lavabo.", en:"The sink."},
+    {dir:"What is it? A or B?", vis:"🧼", q:"¿Qué es?", choices:["el jabón","la toalla"], c:0, ans:"El jabón.", en:"The soap."},
+    {tell:true, pic:"bano", title:"En el baño", lines:[["1. ¿Puedo ir al baño?","May I go to the bathroom?"],["2. El lavabo.","The sink."],["3. El jabón.","The soap."],["4. La toalla.","The towel."]]},
+    {pic:"bano", dir:"Point to the sink. Which picture? A, B, or C?", q:"El lavabo", choices:["1","2","3"], c:1, ans:"2. El lavabo.", en:"Picture 2: the sink."},
+    {pic:"bano", dir:"Which item is soap? A, B, or C?", q:"El jabón", choices:["2","3","4"], c:1, ans:"3. El jabón.", en:"Picture 3: the soap."},
+    {dir:"Your turn! Ask the puppet. Then point to the soap and the towel.", vis:"🙋 🧼", q:"¿Puedo ir al baño?", ans:"¿Puedo ir al baño?", en:"May I go to the bathroom? (You can always ask in any language or with a gesture.)"}
+  ]
+},
+{
+  q:3, title:"Me lavo las manos", en:"Washing Hands", date:"Feb 23", ico:"🙌", color:"#0ea5e9",
+  goal:"I can name hands and washing things.<br>I can say that I wash my hands.",
+  vocab:[
+    {head:"Me lavo las manos", sub:"Washing hands", words:[[img("oso-manos"),"las manos","hands"],["💧","el agua","water"],["🧼","el jabón","soap"],[img("toalla"),"la toalla","towel"]]},
+    {head:"Palabras para hablar", sub:"Words to use", words:[["🙌","Me lavo las manos.","I wash my hands."],["💧🧼","Agua y jabón.","Water and soap."]]}
+  ],
+  sounds:[
+    {title:"Mi voz", syl:[], words:[["manos","MA-nos"],["agua","A-gua"],["jabón","ja-BÓN"]], model:"Me lavo las manos.", tip:"Clap two beats in manos. Keep the final s audible.",
+     talk:[["Me lavo las manos.","I wash my hands."],["Agua y jabón.","Water and soap."]]}
+  ],
+  turns:[
+    {dir:"Remember? Name it.", vis:"🧼", q:"¿Qué es?", ans:"El jabón.", en:"The soap."},
+    {dir:"What is it? A or B?", vis:"💧", q:"¿Qué es?", choices:["el agua","la toalla"], c:0, ans:"El agua.", en:"The water."},
+    {dir:"What is it? A or B?", vis:img("oso-manos","scene"), q:"¿Qué es?", choices:["las manos","los pies"], c:0, ans:"Las manos.", en:"The hands."},
+    {tell:true, pic:"lavo", title:"Me lavo las manos", lines:[["1. Agua.","Water."],["2. Jabón.","Soap."],["3. Me lavo las manos.","I wash my hands."],["4. Una toalla.","A towel."]]},
+    {pic:"lavo", dir:"Which body part is being washed? A or B?", q:"¿Qué me lavo?", choices:["las manos","la cara"], c:0, ans:"las manos", en:"hands"},
+    {pic:"lavo", dir:"Which picture shows soap? A, B, or C?", q:"El jabón", choices:["1","2","4"], c:1, ans:"2. Jabón.", en:"Picture 2: soap."},
+    {dir:"Mime washing your hands. Say it. Point to the soap and water.", vis:"🙌 💧 🧼", q:"Me lavo…", ans:"Me lavo las manos.", en:"I wash my hands."}
+  ]
+},
+{
+  q:3, game:"games/el-titere-se-lava.html", title:"Me lavo la cara y los pies", en:"Washing Face and Feet", date:"Mar 2", ico:"🧸", color:"#8b5cf6",
+  goal:"I can name face and feet.<br>I can tell a simple washing order.",
+  vocab:[
+    {head:"Me lavo…", sub:"I wash…", words:[[img("oso-manos"),"las manos","hands"],[img("oso-cara"),"la cara","face"],[img("oso-pies"),"los pies","feet"]]},
+    {head:"Primero y después", sub:"First and next", words:[["1️⃣","primero","first"],["2️⃣","después","next / afterward"]]},
+    {head:"Palabras para hablar", sub:"Words to use", words:[["🙂","Me lavo la cara.","I wash my face."],["🦶","Me lavo los pies.","I wash my feet."]]}
+  ],
+  sounds:[
+    {title:"Mi voz", syl:[], words:[["cara","CA-ra"],["pies","PIES"],["primero","pri-ME-ro"]], model:"Me lavo la cara.", tip:"Clap two beats in cara. Listen for the quick r sound.",
+     talk:[["Me lavo la cara.","I wash my face."],["Me lavo los pies.","I wash my feet."]]}
+  ],
+  turns:[
+    {dir:"Remember? Say it.", vis:img("oso-manos","scene"), q:"Me lavo…", ans:"Me lavo las manos.", en:"I wash my hands."},
+    {dir:"What is it? A or B?", vis:img("oso-cara","scene"), q:"¿Qué es?", choices:["la cara","los pies"], c:0, ans:"La cara.", en:"The face."},
+    {dir:"What is it? A or B?", vis:img("oso-pies","scene"), q:"¿Qué es?", choices:["las manos","los pies"], c:1, ans:"Los pies.", en:"The feet."},
+    {tell:true, pic:"carapies", title:"Me lavo la cara y los pies", lines:[["1. Primero, las manos.","First, the hands."],["2. Me lavo la cara.","I wash my face."],["3. Después, los pies.","Next, the feet."],["4. Me lavo los pies.","I wash my feet."]]},
+    {pic:"carapies", dir:"Which phrase says <b>I wash my face</b>? A or B?", q:"I wash my face.", choices:["Me lavo la cara.","Me lavo los pies."], c:0, ans:"Me lavo la cara.", en:"I wash my face."},
+    {pic:"carapies", dir:"Point to the feet. Which picture? A, B, or C?", q:"Los pies", choices:["1","3","4"], c:1, ans:"3. Los pies.", en:"Picture 3: the feet."},
+    {dir:"Your turn! Choose hands, face, or feet. Mime it and say it.", vis:"🙌 🙂 🦶", q:"Me lavo…", ans:"Me lavo la cara. / Me lavo los pies.", en:"Any choice is great! We only mime this in class."}
+  ]
+},
+{
+  q:3, title:"¿Qué es? ¿Dónde está?", en:"What Is It? Where Is It?", date:"Mar 9", ico:"❓", color:"#6366f1",
+  goal:"I can ask what something is.<br>I can ask where something is.",
+  vocab:[
+    {head:"Preguntas", sub:"Questions", words:[["❓","¿qué es?","what is it?"],["📍","¿dónde está?","where is it?"],["👇","está aquí","it is here"],["📕","el libro","book"]]},
+    {head:"Palabras para hablar", sub:"Words to use", words:[["📕","¿Qué es? Es un libro.","What is it? It is a book."],["📍","¿Dónde está? Está aquí.","Where is it? It is here."]]}
+  ],
+  sounds:[
+    {title:"Mi voz", syl:[], words:[["dónde","DÓN-de"],["libro","LI-bro"],["aquí","a-QUÍ"]], model:"¿Dónde está?", tip:"Clap two beats in dónde. Give the first beat more weight.",
+     talk:[["¿Qué es? Es un libro.","What is it? It is a book."],["¿Dónde está? Está aquí.","Where is it? It is here."]]}
+  ],
+  turns:[
+    {dir:"Remember? Name it.", vis:"🧼", q:"¿Qué es?", ans:"El jabón.", en:"The soap."},
+    {dir:"What is it? A or B?", vis:"📕", q:"¿Qué es?", choices:["Es un libro.","Es una toalla."], c:0, ans:"Es un libro.", en:"It is a book."},
+    {dir:"Which question asks <b>where</b>? A or B?", vis:"📍", q:"Where?", choices:["¿Qué es?","¿Dónde está?"], c:1, ans:"¿Dónde está?", en:"Where is it?"},
+    {tell:true, pic:"quees", title:"¿Qué es? ¿Dónde está?", lines:[["1. ¿Qué es?","What is it?"],["2. Es un libro.","It is a book."],["3. ¿Dónde está el libro?","Where is the book?"],["4. Está aquí.","It is here."]]},
+    {pic:"quees", dir:"What object is in the story? A or B?", q:"¿Qué es?", choices:["un libro","una toalla"], c:0, ans:"un libro", en:"a book"},
+    {pic:"quees", dir:"Which question asks for the place? A, B, or C?", q:"¿Dónde está?", choices:["1","3","4"], c:1, ans:"3. ¿Dónde está el libro?", en:"Picture 3."},
+    {dir:"Your turn! Show something. Ask <b>¿Qué es?</b> Hide it in plain sight. Ask <b>¿Dónde está?</b>", vis:"❓ 📍", q:"¿Qué es? ¿Dónde está?", ans:"¿Qué es? Es un libro. ¿Dónde está? Está aquí.", en:"What is it? It is a book. Where is it? It is here."}
+  ]
+},
+{
+  q:3, title:"Ayuda, por favor", en:"Help, Please", date:"Mar 16", ico:"🙋", color:"#ec4899",
+  goal:"I can ask for help.<br>I can ask to hear something again.",
+  vocab:[
+    {head:"Ayuda, por favor", sub:"Help, please", words:[["🙋","ayuda, por favor","help, please"],["🔁","otra vez, por favor","again, please"],["🤷","no entiendo","I do not understand"],["🙏","¿puedo…?","may I…?"]]},
+    {head:"Palabras para hablar", sub:"Words to use", words:[["🙋","Ayuda, por favor.","Help, please."],["🔁","Otra vez, por favor.","Again, please."]]}
+  ],
+  sounds:[
+    {title:"Mi voz", syl:[], words:[["ayuda","a-YU-da"],["favor","fa-VOR"],["entiendo","en-TIEN-do"]], model:"Ayuda, por favor.", tip:"Clap three beats in ayuda. Give the middle beat more weight.",
+     talk:[["Ayuda, por favor.","Help, please."],["Otra vez, por favor.","Again, please."]]}
+  ],
+  turns:[
+    {dir:"Remember? Ask a question.", vis:"❓", q:"¿Qué es?", ans:"¿Qué es?", en:"What is it?"},
+    {dir:"You did not hear a word. What do you say? A or B?", vis:"👂", q:"Say it again.", choices:["Otra vez, por favor.","Ayuda, por favor."], c:0, ans:"Otra vez, por favor.", en:"Again, please."},
+    {dir:"You need help with a puzzle. What do you say? A or B?", vis:"🧩", q:"Help!", choices:["Ayuda, por favor.","Otra vez, por favor."], c:0, ans:"Ayuda, por favor.", en:"Help, please."},
+    {tell:true, pic:"ayuda", title:"Ayuda, por favor", lines:[["1. No entiendo.","I do not understand."],["2. Otra vez, por favor.","Again, please."],["3. Ayuda, por favor.","Help, please."],["4. ¡Gracias!","Thank you!"]]},
+    {pic:"ayuda", dir:"What can you say to hear it again? A, B, or C?", q:"Otra vez…", choices:["1","2","3"], c:1, ans:"2. Otra vez, por favor.", en:"Picture 2: Again, please."},
+    {pic:"ayuda", dir:"What can you say when you need help? A, B, or C?", q:"Ayuda…", choices:["2","3","4"], c:1, ans:"3. Ayuda, por favor.", en:"Picture 3: Help, please."},
+    {dir:"Pretend you did not hear a word. Ask to hear it again. Then thank your helper!", vis:"👂 🙏", q:"Otra vez, por favor. ¡Gracias!", ans:"Otra vez, por favor. ¡Gracias!", en:"Again, please. Thank you!"}
+  ]
+},
+{
+  q:3, title:"Mi almuerzo", en:"My Lunch", date:"Apr 6", ico:"🍎", color:"#ef4444",
+  goal:"I can name lunch foods.<br>I can say one food I like.",
+  vocab:[
+    {head:"Mi almuerzo", sub:"My lunch", cls:"four", words:[["🍞","el pan","bread"],["🍚","el arroz","rice"],["🧀","el queso","cheese"],["🍎","la manzana","apple"]]},
+    {head:"Palabras para hablar", sub:"Words to use", words:[["🍚","Me gusta el arroz.","I like rice."],["🍎","Me gusta la manzana.","I like the apple."]]}
+  ],
+  sounds:[
+    {title:"Mi voz", syl:[], words:[["queso","QUE-so"],["arroz","a-RROZ"],["manzana","man-ZA-na"]], model:"Me gusta el arroz.", tip:"Clap two beats in queso. In que, the u is quiet.",
+     talk:[["Me gusta el arroz.","I like rice."],["Me gusta la manzana.","I like the apple."]]}
+  ],
+  turns:[
+    {dir:"Remember <b>Me gusta…</b>? Say it.", vis:"🎨", q:"Me gusta…", ans:"Me gusta dibujar.", en:"I like to draw. (Today we say a food after Me gusta.)"},
+    {dir:"What is it? A or B?", vis:"🍞", q:"¿Qué es?", choices:["el pan","el queso"], c:0, ans:"El pan.", en:"The bread."},
+    {dir:"What is it? A or B?", vis:"🍎", q:"¿Qué es?", choices:["la manzana","el arroz"], c:0, ans:"La manzana.", en:"The apple."},
+    {tell:true, pic:"almuerzo", title:"Mi almuerzo", lines:[["1. Pan.","Bread."],["2. Arroz.","Rice."],["3. Queso.","Cheese."],["4. Me gusta la manzana.","I like the apple."]]},
+    {pic:"almuerzo", dir:"Point to the rice. Which picture? A, B, or C?", q:"El arroz", choices:["1","2","3"], c:1, ans:"2. Arroz.", en:"Picture 2: rice."},
+    {pic:"almuerzo", dir:"Which fruit is shown? A or B?", q:"¿Qué fruta?", choices:["la manzana","el queso"], c:0, ans:"la manzana", en:"the apple"},
+    {dir:"Your turn! Choose a food for a pretend lunch. Tell one food you like.", vis:"🍞 🍚 🧀 🍎", q:"Me gusta…", ans:"Me gusta el arroz. / Me gusta la manzana.", en:"Any choice is great! No tasting needed."}
   ]
 },
 ];
@@ -582,7 +716,7 @@ function buildHome(){
   $('grid').innerHTML = TOPICS.filter(tp=>qOf(tp)===curQ).map((tp,i)=>`
     <a class="topic-btn" style="--c:${tp.color}" href="#${slugOf(tp)}">
       <span class="ico">${tp.ico}</span>
-      <span><div class="t">${tp.title}</div><div class="s">${tp.en} &bull; ${tp.date}</div></span>
+      <span><div class="t">${tp.title}${tp.game?" 🎮":""}</div><div class="s">${tp.en} &bull; ${tp.date}</div></span>
     </a>`).join('') + (have < QCOUNT[curQ] ? `<div class="soon">Más lecciones pronto &bull; More lessons coming soon</div>` : '');
 }
 /* ---------- lesson links ----------
@@ -717,7 +851,8 @@ function render(){
   if (sl.type==='end'){
     st.innerHTML = `
       <p class="big-title">¡Muy bien! 🎉</p>
-      <div class="vis">⭐ 🌟 ⭐</div>`;
+      <div class="vis">⭐ 🌟 ⭐</div>
+      ${tp.game?`<a class="gamebtn" href="${tp.game}" target="_blank" rel="noopener">🎮 Jugar &bull; Play the game</a>`:''}`;
     setBtns(true, true, true);
     $('nextBtn').textContent = '🏠 Topics';
     return;
